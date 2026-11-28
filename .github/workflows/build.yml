@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [gcc, clang]
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/outpostuniverse/op2utility:1.5
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - run: make --keep-going --jobs=2 config=${{ matrix.config }}
