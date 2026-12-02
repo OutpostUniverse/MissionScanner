@@ -6,25 +6,20 @@ platform:
   - x86
   - x64
 install:
-  - cd %APPVEYOR_BUILD_FOLDER%
   - git submodule update --init --recursive
 build:
   project: MissionScanner.slnx
-after_build:
-  # Set version/build tag
-  - set Version=Build%APPVEYOR_BUILD_VERSION%
-  - if defined APPVEYOR_REPO_TAG_NAME set Version=%APPVEYOR_REPO_TAG_NAME%
-  # Set platform/configuration tag
-  - set Config=%CONFIGURATION%
-  - if defined PLATFORM set Config=%PLATFORM%-%Config%
-  # Set overall build tag
-  - set PackageBaseName="%APPVEYOR_PROJECT_NAME%-%Version%-%Config%"
-  # Determine output folder
-  - set OutputFolder=%APPVEYOR_BUILD_FOLDER%\%PLATFORM%\%CONFIGURATION%\
-  - if not exist "%OutputFolder%" set OutputFolder=%APPVEYOR_BUILD_FOLDER%\%CONFIGURATION%\
-  # Package artifacts
-  - 7z a "%PackageBaseName%.zip" "%OutputFolder%*.exe" "%OutputFolder%*.dll"
-  - 7z a "%PackageBaseName%-DebugSymbolPdb.zip" "%OutputFolder%*.pdb"
+after_build: |
+  rem Set version/build tag
+  set "Version=Build%APPVEYOR_BUILD_VERSION%"
+  if defined APPVEYOR_REPO_TAG_NAME set "Version=%APPVEYOR_REPO_TAG_NAME%"
+  rem Set overall build tag
+  set "PackageBaseName=%APPVEYOR_PROJECT_NAME%-%Version%-%PLATFORM%-%CONFIGURATION%"
+  rem Determine output folder
+  set "OutputFolder=%CD%\%PLATFORM%\%CONFIGURATION%\"
+  rem Package artifacts
+  7z a "%PackageBaseName%.zip" "%OutputFolder%*.exe" "%OutputFolder%*.dll"
+  7z a "%PackageBaseName%-DebugSymbolPdb.zip" "%OutputFolder%*.pdb"
 artifacts:
   - path: "*.zip"
     name: BuildArtifacts
