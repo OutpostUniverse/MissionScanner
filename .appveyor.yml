@@ -17,7 +17,7 @@ after_build: |
   rem Set overall build tag
   set "PackageBaseName=%APPVEYOR_PROJECT_NAME%-%Version%-%PLATFORM%-%CONFIGURATION%"
   rem Determine output folder
-  set "OutputFolder=%APPVEYOR_BUILD_FOLDER%\%PLATFORM%\%CONFIGURATION%\"
+  set "OutputFolder=%CD%\%PLATFORM%\%CONFIGURATION%\"
   rem Package artifacts
   7z a "%PackageBaseName%.zip" "%OutputFolder%*.exe" "%OutputFolder%*.dll"
   7z a "%PackageBaseName%-DebugSymbolPdb.zip" "%OutputFolder%*.pdb"
