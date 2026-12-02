@@ -15,8 +15,7 @@ after_build: |
   set Version=Build%APPVEYOR_BUILD_VERSION%
   if defined APPVEYOR_REPO_TAG_NAME set Version=%APPVEYOR_REPO_TAG_NAME%
   rem Set platform/configuration tag
-  set Config=%CONFIGURATION%
-  if defined PLATFORM set Config=%PLATFORM%-%Config%
+  set Config=%PLATFORM%-%CONFIGURATION%
   rem Set overall build tag
   set PackageBaseName="%APPVEYOR_PROJECT_NAME%-%Version%-%Config%"
   rem Determine output folder
