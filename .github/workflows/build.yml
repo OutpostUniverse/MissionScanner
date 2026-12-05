@@ -64,6 +64,7 @@ jobs:
         name: package-${{ env.Platform }}-${{ env.Configuration }}
         path: '*.zip'
         if-no-files-found: error
+        retention-days: 3
 
   release:
     needs: windows
