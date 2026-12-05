@@ -87,4 +87,4 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         GH_REPO: ${{ github.repository }}
       run: |
-        gh release create "${{ github.ref_name }}" --draft --verify-tag --fail-on-no-commits "packages\*.zip"
+        gh release create "${{ github.ref_name }}" --verify-tag --fail-on-no-commits "packages\*.zip"
