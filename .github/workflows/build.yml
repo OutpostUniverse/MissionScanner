@@ -21,6 +21,21 @@ jobs:
 
       - run: make --keep-going --jobs=2 config=${{ matrix.config }}
 
+  macos:
+    runs-on: macos-26
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Make version info
+        run: |
+          make --version
+          /usr/bin/make --version
+
+      - run: make --keep-going --jobs=2 config=clang
+
   windows:
     strategy:
       fail-fast: false
