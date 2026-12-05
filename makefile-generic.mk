@@ -67,10 +67,6 @@ COMPILE.c = $(CC) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CFLAGS) $(TARGET_AR
 COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CXXFLAGS) $(TARGET_ARCH) -c $<
 COMPILE.asm = nasm $(DEPFLAGS) -f $(ASM_FORMAT) -o "$@" $<
 
-# Output coloring variables
-Green := \e[1;32m
-White := \e[0m
-
 # Clear suffix rules
 # This prevents confusing error messages when a target name is mistyped
 # Without this Make would attempted to build targetName.o with no prerequisites
@@ -234,7 +230,7 @@ clean-all: clean-all-$(1)
 
 # Simple rule to show source files found in scan of project folder
 source-$(1):
-	@echo -n "\nProject $$(Green)$(1)$$(White) source files: \n  "
+	@echo -n "\nProject source files: $(1) \n  "
 	@echo "$$($(1)_SRCS)" | sed -e 's/ /\n  /g'
 
 # Show source files for every configured project
