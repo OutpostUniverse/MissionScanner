@@ -234,7 +234,7 @@ clean-all: clean-all-$(1)
 
 # Simple rule to show source files found in scan of project folder
 source-$(1):
-	@echo -n "\nProject $$(Green)$(1)$$(White) source files: \n  "
+	@echo -n "\nProject source files: $$(Green)$(1)$$(White) \n  "
 	@echo "$$($(1)_SRCS)" | sed -e 's/ /\n  /g'
 
 # Show source files for every configured project
