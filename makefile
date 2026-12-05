@@ -32,7 +32,7 @@ missionScanner.exe: | op2utility
 clean: clean-op2utility
 clean-all: clean-all-op2utility
 
-$(eval $(call DefineCppProject,missionScanner,missionScanner.exe,MissionScanner/*.cpp))
+$(eval $(call DefineCppProject,missionScanner,missionScanner.exe,MissionScanner/))
 
 
 # Docker and CircleCI commands
