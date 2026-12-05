@@ -34,6 +34,9 @@ jobs:
           make --version
           /usr/bin/make --version
 
+      - name: Debug
+        run: make --debug=v config=clang
+
       - run: make --keep-going --jobs=2 config=clang
 
   windows:
