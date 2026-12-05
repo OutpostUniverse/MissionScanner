@@ -19,13 +19,13 @@ LDLIBS := -lOP2Utility -lstdc++fs
 all: missionScanner
 
 op2utility:
-	+make -C OP2Utility/ CXX="$(CXX)"
+	+$(MAKE) -C OP2Utility/ CXX="$(CXX)"
 
 clean-op2utility:
-	make -C OP2Utility/ CXX="$(CXX)" clean
+	$(MAKE) -C OP2Utility/ CXX="$(CXX)" clean
 
 clean-all-op2utility:
-	make -C OP2Utility/ CXX="$(CXX)" clean-all
+	$(MAKE) -C OP2Utility/ CXX="$(CXX)" clean-all
 
 missionScanner.exe: | op2utility
 
