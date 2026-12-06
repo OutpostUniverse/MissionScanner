@@ -29,15 +29,12 @@ default_CC := $(CC)
 
 gcc_CXX := g++
 gcc_CC := gcc
-gcc_ASM_FORMAT := elf64
 
 clang_CXX := clang++
 clang_CC := clang
-clang_ASM_FORMAT := elf64
 
 mingw_CXX := i686-w64-mingw32-g++
 mingw_CC := i686-w64-mingw32-gcc
-mingw_ASM_FORMAT := coff
 
 
 # Set default config name
@@ -46,7 +43,6 @@ config ?= default
 # Set global variables based on selected config name
 CXX = $($(config)_CXX)
 CC = $($(config)_CC)
-ASM_FORMAT = $($(config)_ASM_FORMAT)
 
 
 #### General compile rules ####
@@ -65,7 +61,6 @@ MKDIR = mkdir -p "$(@D)"
 # Main source language compile rules (with dependency generation where possible)
 COMPILE.c = $(CC) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CFLAGS) $(TARGET_ARCH) -c $<
 COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CXXFLAGS) $(TARGET_ARCH) -c $<
-COMPILE.asm = nasm $(DEPFLAGS) -f $(ASM_FORMAT) -o "$@" $<
 
 # Clear suffix rules
 # This prevents confusing error messages when a target name is mistyped
@@ -96,12 +91,6 @@ COMPILE.asm = nasm $(DEPFLAGS) -f $(ASM_FORMAT) -o "$@" $<
 %.cpp.o:
 	@$(MKDIR)
 	$(COMPILE.cpp)
-	@$(POSTCOMPILE)
-
-# Rule to build intermediate files from Assembly
-%.asm.o:
-	@$(MKDIR)
-	$(COMPILE.asm)
 	@$(POSTCOMPILE)
 
 # Ensure missing dependency files don't generate a warning
