@@ -115,7 +115,7 @@ BUILDDIR ?= .build
 #   ProjectName_CXXFLAGS
 #   ProjectName_LDFLAGS
 #   ProjectName_LDLIBS
-define DefineCppProject =
+define DefineCppProject
 
 $(call DefineCppProjectVariables,$(1),$(2),$(3),$(4))
 $(call DefineCppProjectTargets,$(1),$(2),$(3),$(4))
