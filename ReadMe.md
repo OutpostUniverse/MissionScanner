@@ -2,7 +2,7 @@
 
 Developed by Brett208 (Vagabond) and Hooman
 
-A console application to review the publicly exported information contained in Outpost 2 mission DLLs. Written using C++17 features. Tested on Windows and Linux. Windows project files compile using MSVC with Visual Studio 2017. A Linux makefile is also included. MissionScanner fully supports x86 and x64 compilation. For more information on Outpost 2, visit https://outpost2.net.
+A console application to review the publicly exported information contained in Outpost 2 mission DLLs. Written using modern C++ features. Windows project files compile using MSVC with Visual Studio. A `makefile` is also included for Linux and macOS. MissionScanner fully supports x86 and x64 compilation. For more information on Outpost 2, visit https://outpost2.net.
 
 ## Usage
 
