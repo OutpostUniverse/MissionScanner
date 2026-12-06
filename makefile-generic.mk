@@ -233,7 +233,7 @@ endef
 gtest_INCDIR := /usr/src/googletest/googletest/include/
 gmock_INCDIR := /usr/src/googletest/googlemock/include/
 
-gtest_LINK_LDLIBS := -lgtest_main -lgtest -lgmock
+gtest_LINK_LDLIBS := -lgmock_main -lgtest -lgmock
 
 # To help running of unit tests
 gtest_mingw_RUNPREFIX := wine
