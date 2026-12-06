@@ -229,54 +229,19 @@ endef
 
 
 #### Google Test support ####
-# This allows for doing a local build of the Google Test library.
-# Provides rules for doing a system install of the resulting binary.
-# Assumes standard install location of source files, as found on Ubuntu.
-# Google test source files can be installed with Apt.
 
-gtest_CXXFLAGS := -std=c++17
-gtest_SRCDIR := /usr/src/googletest/
 gtest_INCDIR := /usr/src/googletest/googletest/include/
 gmock_INCDIR := /usr/src/googletest/googlemock/include/
-gtest_BUILDDIR = $(BUILDDIR)/$(config)/gtest/
 
-# Toolchain specifc library install folders
-gtest_gcc_LIBDIR := /usr/lib/
-gtest_clang_LIBDIR := /usr/lib/
-gtest_mingw_LIBDIR := /usr/i686-w64-mingw32/lib/
-# Select based on configured toolchain
-gtest_LIBDIR = $(gtest_$(config)_LIBDIR)
-
-# Toolchain specific compile options
-gtest_gcc_DEFINES :=
-gtest_clang_DEFINES :=
-gtest_mingw_DEFINES := -DCMAKE_SYSTEM_NAME="Windows" -Dgtest_disable_pthreads=ON
-# Select based on configured toolchain
-gtest_DEFINES = $(gtest_$(config)_DEFINES)
-
-# To ease configuring test projects to use a local build
-gtest_LOCALBUILD_LDFLAGS = -L$(gtest_BUILDDIR)googlemock/ -L$(gtest_BUILDDIR)googlemock/gtest/
-gtest_LINK_LDLIBS := -lgtest_main -lgtest -lgmock
+gtest_LINK_LDLIBS := -lgmock_main -lgtest -lgmock
 
 # To help running of unit tests
 gtest_mingw_RUNPREFIX := wine
 
-.PHONY: install-source-gtest gtest install-gtest clean-gtest
+.PHONY: install-source-gtest
 
 install-source-gtest:
 	apt install googletest
-
-gtest:
-	mkdir -p "$(gtest_BUILDDIR)"
-	cd "$(gtest_BUILDDIR)" && cmake -DCMAKE_CXX_COMPILER="$(CXX)" -DCMAKE_C_COMPILER="$(CC)" -DCMAKE_CXX_FLAGS="$(gtest_CXXFLAGS)" $(gtest_DEFINES) "$(gtest_SRCDIR)"
-	make -C "$(gtest_BUILDDIR)"
-
-install-gtest:
-	cp $(gtest_BUILDDIR)googlemock/gtest/lib*.a "$(gtest_LIBDIR)"
-	cp $(gtest_BUILDDIR)googlemock/lib*.a "$(gtest_LIBDIR)"
-
-clean-gtest:
-	rm -rf "$(gtest_BUILDDIR)"
 
 
 #### Unit Test project support ####
@@ -287,7 +252,7 @@ define DefineUnitTestProject
 # Unit Test Project specific flags
 $(1)_CPPFLAGS ?= $$($(3)_CPPFLAGS) $$($(1)_inputSourceFolderIncludeOptions) -I$(gtest_INCDIR) -I$(gmock_INCDIR)
 $(1)_CXXFLAGS ?= $$($(3)_CXXFLAGS)
-$(1)_LDFLAGS ?= $$($(3)_LDFLAGS) $$($(1)_inputLibFolderIncludeOptions) $(gtest_LOCALBUILD_LDFLAGS)
+$(1)_LDFLAGS ?= $$($(3)_LDFLAGS) $$($(1)_inputLibFolderIncludeOptions)
 $(1)_LDLIBS ?= $$($(3)_LDLIBS) $$($(1)_inputLibFileIncludeOptions) $(gtest_LINK_LDLIBS)
 
 # Define the Unit Test project
