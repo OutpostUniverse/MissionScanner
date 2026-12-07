@@ -19,7 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <VCProjectVersion>15.0</VCProjectVersion>
+    <VCProjectVersion>17.0</VCProjectVersion>
     <ProjectGuid>{AC1CA411-8E09-4F40-A672-6A2D98AB3ECB}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>MissionScanner</RootNamespace>
