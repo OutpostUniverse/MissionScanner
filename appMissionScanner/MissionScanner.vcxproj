@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
       <Configuration>Debug</Configuration>
@@ -18,28 +18,8 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="DllExportReader32.cpp" />
-    <ClCompile Include="MissionScanner.cpp" />
-    <ClCompile Include="MissionTable.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="DllExportReader32.h" />
-    <ClInclude Include="MissionTable.h" />
-    <ClInclude Include="Outpost2DllExportedDefinitions.h" />
-    <ClInclude Include="PEDataStructures.h" />
-    <ClInclude Include="resource.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\OP2Utility\OP2Utility\OP2Utility.vcxproj">
-      <Project>{980d53d9-f9e2-4682-9307-1303c9e42313}</Project>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <ResourceCompile Include="MissionScanner.rc" />
-  </ItemGroup>
   <PropertyGroup Label="Globals">
-    <VCProjectVersion>15.0</VCProjectVersion>
+    <VCProjectVersion>17.0</VCProjectVersion>
     <ProjectGuid>{AC1CA411-8E09-4F40-A672-6A2D98AB3ECB}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>MissionScanner</RootNamespace>
@@ -155,6 +135,26 @@
       <OptimizeReferences>true</OptimizeReferences>
     </Link>
   </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="DllExportReader32.cpp" />
+    <ClCompile Include="MissionScanner.cpp" />
+    <ClCompile Include="MissionTable.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="DllExportReader32.h" />
+    <ClInclude Include="MissionTable.h" />
+    <ClInclude Include="Outpost2DllExportedDefinitions.h" />
+    <ClInclude Include="PEDataStructures.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="MissionScanner.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OP2Utility\OP2Utility\OP2Utility.vcxproj">
+      <Project>{980d53d9-f9e2-4682-9307-1303c9e42313}</Project>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
