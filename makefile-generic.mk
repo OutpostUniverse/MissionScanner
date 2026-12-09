@@ -289,17 +289,3 @@ docker-push:
 	docker push $(2)
 
 endef
-
-
-#### CircleCI commands ####
-
-define DefineCircleCi
-
-.PHONY: circleci-build circleci-validate
-
-circleci-build:
-	circleci build
-circleci-validate:
-	circleci config validate
-
-endef
