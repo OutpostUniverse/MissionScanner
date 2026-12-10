@@ -135,23 +135,16 @@ define ProjectVariables
 $(1)_inputSourceFolders := $(foreach dep,$(4),$$($(dep)_SRCDIR))
 $(1)_inputSourceFolderIncludeOptions := $(foreach dep,$(4),-I$$($(dep)_SRCDIR))
 
-# Determine ouputs of dependencies, and filter for .lib files
+# Determine ouputs of dependencies
 $(1)_inputs := $(foreach dep,$(4),$$($(dep)_OUTPUT))
-$(1)_inputLibs := $$(filter %.lib,$$($(1)_inputs)) $$(filter %.dll,$$($(1)_inputs))
-# Convert to folder list and library list
-$(1)_inputLibFolders := $$(dir $$($(1)_inputLibs))
-$(1)_inputLibFiles := $$(notdir $$($(1)_inputLibs))
-# Convert to list of libraries to list of includes
-$(1)_inputLibFolderIncludeOptions := $$(foreach folder,$$($(1)_inputLibFolders),-L$$(folder))
-$(1)_inputLibFileIncludeOptions := $$(foreach lib,$$(basename $$($(1)_inputLibFiles)),-l$$(lib))
 
 ## Define project specific variables ##
 
 # Project specific flags
 $(1)_CPPFLAGS ?= $(CPPFLAGS) $$($(1)_DEFINES) $$($(1)_inputSourceFolderIncludeOptions)
 $(1)_CXXFLAGS ?= $(CXXFLAGS)
-$(1)_LDFLAGS ?= $(LDFLAGS) $$($(1)_inputLibFolderIncludeOptions)
-$(1)_LDLIBS ?= $(LDLIBS) $$($(1)_inputLibFileIncludeOptions)
+$(1)_LDFLAGS ?= $(LDFLAGS)
+$(1)_LDLIBS ?= $(LDLIBS)
 
 # Project specific source folder, intermediate folder, and output file
 $(1)_INTDIR := $(BUILDDIR)/$(config)/$(1)/
@@ -196,7 +189,7 @@ $(1): $$($(1)_OUTPUT)
 # Note: This must be a direct dependency for build rules to pick up input files
 # This rule should not depend on the phony intermediate rule, as it hides inputs
 # Output file also depends on all static library dependencies
-$$($(1)_OUTPUT): $$($(1)_OBJS) $$($(1)_inputLibs)
+$$($(1)_OUTPUT): $$($(1)_OBJS) $$($(1)_inputs)
 
 # Intermediate target depends on all object files
 intermediate-$(1): $$($(1)_OBJS)
@@ -255,8 +248,8 @@ define ProjectUnitTest
 # Unit Test Project specific flags
 $(1)_CPPFLAGS ?= $$($(3)_CPPFLAGS) $$($(1)_inputSourceFolderIncludeOptions) -I$(gtest_INCDIR) -I$(gmock_INCDIR)
 $(1)_CXXFLAGS ?= $$($(3)_CXXFLAGS)
-$(1)_LDFLAGS ?= $$($(3)_LDFLAGS) $$($(1)_inputLibFolderIncludeOptions)
-$(1)_LDLIBS ?= $$($(3)_LDLIBS) $$($(1)_inputLibFileIncludeOptions) $(gtest_LINK_LDLIBS)
+$(1)_LDFLAGS ?= $$($(3)_LDFLAGS)
+$(1)_LDLIBS ?= $$($(3)_LDLIBS) $(gtest_LINK_LDLIBS)
 
 # Define the Unit Test project
 $(call ProjectCommon,$(1),$(BUILDDIR)/$(config)/$(1)/unitTest.exe,$(2),$(3))
