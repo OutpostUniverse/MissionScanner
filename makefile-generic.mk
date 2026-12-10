@@ -109,7 +109,7 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CXXFLAGS) $(TARG
 # Set default build directory
 BUILDDIR ?= .build
 
-# DefineProject(ProjectName, Output, SourceFindPattern, [Dependencies])
+# DefineProject(ProjectName, Output, SourceFolder, [Dependencies])
 define DefineProject
 $(eval $(call ProjectCommon,$(1),$(2),$(3),$(4)))
 endef
@@ -156,7 +156,7 @@ $(1)_LDLIBS ?= $(LDLIBS) $$($(1)_inputLibFileIncludeOptions)
 # Project specific source folder, intermediate folder, and output file
 $(1)_INTDIR := $(BUILDDIR)/$(config)/$(1)/
 $(1)_OUTPUT := $(2)
-$(1)_SRCDIR := $(dir $(3))
+$(1)_SRCDIR := $(3)
 
 # Project specific source files (directory scan)
 $(1)_c_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.c')
