@@ -35,11 +35,7 @@ clean-all: clean-all-op2utility
 $(eval $(call DefineCppProject,missionScanner,missionScanner.exe,appMissionScanner/))
 
 
-ifdef Outpost2Path
-
 .PHONY: run
 
 run:
 	./missionScanner.exe "$(Outpost2Path)"
-
-endif
