@@ -121,13 +121,13 @@ endef
 #   ProjectName_LDLIBS
 define ProjectCommon
 
-$(call DefineCppProjectVariables,$(1),$(2),$(3),$(4))
-$(call DefineCppProjectTargets,$(1),$(2),$(3),$(4))
+$(call ProjectVariables,$(1),$(2),$(3),$(4))
+$(call ProjectTargets,$(1),$(2),$(3),$(4))
 
 endef
 
 
-define DefineCppProjectVariables
+define ProjectVariables
 
 ## Determine include and linking requirements for dependencies
 
@@ -172,7 +172,7 @@ $(1)_DEPS := $$(patsubst %.o,%.d,$$($(1)_OBJS))
 endef
 
 
-define DefineCppProjectTargets
+define ProjectTargets
 
 ## Project specific build rules and dependencies ##
 
