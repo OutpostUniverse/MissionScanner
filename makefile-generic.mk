@@ -156,13 +156,12 @@ $(1)_LDLIBS ?= $(LDLIBS) $$($(1)_inputLibFileIncludeOptions)
 # Project specific source folder, intermediate folder, and output file
 $(1)_INTDIR := $(BUILDDIR)/$(config)/$(1)/
 $(1)_OUTPUT := $(2)
-$(1)_SRCFINDPATTERN := $(3)
 $(1)_SRCDIR := $(dir $(3))
 
 # Project specific source files (directory scan)
-$(1)_c_SRCS := $$(shell find $$($(1)_SRCFINDPATTERN) -name '*.c')
-$(1)_cpp_SRCS := $$(shell find $$($(1)_SRCFINDPATTERN) -name '*.cpp')
-$(1)_asm_SRCS := $$(shell find $$($(1)_SRCFINDPATTERN) -name '*.asm')
+$(1)_c_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.c')
+$(1)_cpp_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.cpp')
+$(1)_asm_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.asm')
 # Collect list of all source files
 $(1)_SRCS := $$($(1)_c_SRCS) $$($(1)_cpp_SRCS) $$($(1)_asm_SRCS)
 # Build list of intermediate files (object and dependency files)
