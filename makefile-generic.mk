@@ -129,36 +129,32 @@ endef
 
 
 define ProjectVariablesGlobal
-## Determine include and linking requirements for dependencies
-
-# Determine source folders of dependencies for header includes
+# Source folders of dependencies for header includes
 $(1)_inputSourceFolders := $(foreach dep,$(4),$$($(dep)_SRCDIR))
 $(1)_inputSourceFolderIncludeOptions := $(foreach dep,$(4),-I$$($(dep)_SRCDIR))
 
-# Determine ouputs of dependencies
+# Outputs of dependencies
 $(1)_dependencies := $(4)
 $(1)_inputs := $(foreach dep,$(4),$$($(dep)_OUTPUT))
 
-## Define project specific variables ##
-
-# Project specific flags
+# Toolchain flags
 $(1)_CPPFLAGS ?= $(CPPFLAGS) $$($(1)_DEFINES) $$($(1)_inputSourceFolderIncludeOptions)
 $(1)_CXXFLAGS ?= $(CXXFLAGS)
 $(1)_LDFLAGS ?= $(LDFLAGS)
 $(1)_LDLIBS ?= $(LDLIBS)
 
-# Project specific source folder, intermediate folder, and output file
 $(1)_INTDIR := $(BUILDDIR)/$(config)/$(1)/
 $(1)_OUTPUT := $(2)
 $(1)_SRCDIR := $(3)
 
-# Project specific source files (directory scan)
+# Source files (directory scan)
 $(1)_c_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.c')
 $(1)_cpp_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.cpp')
 $(1)_asm_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.asm')
-# Collect list of all source files
+# Source files (combined list)
 $(1)_SRCS := $$($(1)_c_SRCS) $$($(1)_cpp_SRCS) $$($(1)_asm_SRCS)
-# Build list of intermediate files (object and dependency files)
+
+# Intermediate files (object and dependency files)
 $(1)_OBJS := $$(patsubst $$($(1)_SRCDIR)%,$$($(1)_INTDIR)%.o,$$($(1)_SRCS))
 $(1)_DEPS := $$(patsubst %.o,%.d,$$($(1)_OBJS))
 endef
