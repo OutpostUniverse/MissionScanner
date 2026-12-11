@@ -250,8 +250,8 @@ install-source-gtest:
 
 #### Unit Test project support ####
 
-# DefineUnitTestProject(UnitTestProjectName, UnitTestSourceFolder, BaseProjectName)
-define DefineUnitTestProject
+# ProjectUnitTest(UnitTestProjectName, UnitTestSourceFolder, BaseProjectName)
+define ProjectUnitTest
 
 # Unit Test Project specific flags
 $(1)_CPPFLAGS ?= $$($(3)_CPPFLAGS) $$($(1)_inputSourceFolderIncludeOptions) -I$(gtest_INCDIR) -I$(gmock_INCDIR)
