@@ -123,6 +123,7 @@ define ProjectCommon
 $(call ProjectVariables,$(1),$(2),$(3),$(4))
 $(call ProjectTargetsReal,$(1))
 $(call ProjectTargetsPhony,$(1))
+$(call ProjectTargetsChained,$(1))
 endef
 
 
@@ -204,15 +205,17 @@ clean-$(1):
 clean-all-$(1): clean-$(1)
 	rm -f "$$($(1)_OUTPUT)"
 
-# Master clean rules clean this project
-clean: clean-$(1)
-clean-all: clean-all-$(1)
-
-
 # Simple rule to show source files found in scan of project folder
 source-$(1):
 	@printf "\nProject source files: $(1)\n"
 	@printf "\n$$(strip $$($(1)_SRCS))\n\n" | sed -e 's/ /\n  /g; s/^/  /'
+endef
+
+
+define ProjectTargetsChained
+# Master clean rules clean this project
+clean: clean-$(1)
+clean-all: clean-all-$(1)
 
 # Show source files for every configured project
 source: source-$(1)
