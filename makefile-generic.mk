@@ -115,9 +115,7 @@ BUILDDIR ?= .build
 #   ProjectName_CXXFLAGS
 #   ProjectName_LDFLAGS
 #   ProjectName_LDLIBS
-define DefineProject
-$(eval $(call ProjectCommon,$(1),$(2),$(3),$(4)))
-endef
+DefineProject = $(eval $(call ProjectCommon,$(1),$(2),$(3),$(4)))
 
 define ProjectCommon
 $(call ProjectVariablesGlobal,$(1),$(2),$(3),$(4))
