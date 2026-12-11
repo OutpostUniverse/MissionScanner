@@ -268,7 +268,9 @@ endef
 #### Docker commands ####
 # Used to build and publish Docker images, which set a standard build/test environment
 
-# ProjectDockerImage(imageBuildFolder, imageTagName, imageTagVersion)
+# DefineProjectDockerImage(imageBuildFolder, imageTagName, imageTagVersion)
+DefineProjectDockerImage = $(eval $(call ProjectDockerImage,$(1),$(2),$(3)))
+
 define ProjectDockerImage
 .PHONY: docker-build-image docker-push
 
