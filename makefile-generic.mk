@@ -120,15 +120,12 @@ endef
 #   ProjectName_LDFLAGS
 #   ProjectName_LDLIBS
 define ProjectCommon
-
 $(call ProjectVariables,$(1),$(2),$(3),$(4))
 $(call ProjectTargets,$(1),$(2),$(3),$(4))
-
 endef
 
 
 define ProjectVariables
-
 ## Determine include and linking requirements for dependencies
 
 # Determine source folders of dependencies for header includes
@@ -160,12 +157,10 @@ $(1)_SRCS := $$($(1)_c_SRCS) $$($(1)_cpp_SRCS) $$($(1)_asm_SRCS)
 # Build list of intermediate files (object and dependency files)
 $(1)_OBJS := $$(patsubst $$($(1)_SRCDIR)%,$$($(1)_INTDIR)%.o,$$($(1)_SRCS))
 $(1)_DEPS := $$(patsubst %.o,%.d,$$($(1)_OBJS))
-
 endef
 
 
 define ProjectTargets
-
 ## Project specific build rules and dependencies ##
 
 # Define high level targets (project name, not actual output files)
@@ -220,7 +215,6 @@ source-$(1):
 
 # Show source files for every configured project
 source: source-$(1)
-
 endef
 
 
@@ -244,7 +238,6 @@ install-source-gtest:
 
 # ProjectUnitTest(UnitTestProjectName, UnitTestSourceFolder, BaseProjectName)
 define ProjectUnitTest
-
 # Unit Test Project specific flags
 $(1)_CPPFLAGS ?= $$($(3)_CPPFLAGS) $$($(1)_inputSourceFolderIncludeOptions) -I$(gtest_INCDIR) -I$(gmock_INCDIR)
 $(1)_CXXFLAGS ?= $$($(3)_CXXFLAGS)
@@ -266,7 +259,6 @@ check-$(1): $(1)
 	$(gtest_$(config)_RUNPREFIX) "$$($(1)_OUTPUT)"
 # Master rule to run all unit tests
 check: check-$(1)
-
 endef
 
 
@@ -275,7 +267,6 @@ endef
 
 # ProjectDockerImage(imageBuildFolder, imageTagName, imageTagVersion)
 define ProjectDockerImage
-
 .PHONY: docker-build-image docker-push
 
 docker-build-image:
@@ -283,5 +274,4 @@ docker-build-image:
 docker-push:
 	docker login
 	docker push $(2)
-
 endef
