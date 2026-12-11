@@ -110,15 +110,15 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CXXFLAGS) $(TARG
 BUILDDIR ?= .build
 
 # DefineProject(ProjectName, Output, SourceFolder, [Dependencies])
-define DefineProject
-$(eval $(call ProjectCommon,$(1),$(2),$(3),$(4)))
-endef
-
 # Uses project specific flags (or global defaults without "ProjectName_" prefix):
 #   ProjectName_CPPFLAGS
 #   ProjectName_CXXFLAGS
 #   ProjectName_LDFLAGS
 #   ProjectName_LDLIBS
+define DefineProject
+$(eval $(call ProjectCommon,$(1),$(2),$(3),$(4)))
+endef
+
 define ProjectCommon
 $(call ProjectVariablesGlobal,$(1),$(2),$(3),$(4))
 $(call ProjectVariablesTargetSpecific,$(1))
