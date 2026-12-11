@@ -121,7 +121,7 @@ endef
 #   ProjectName_LDLIBS
 define ProjectCommon
 $(call ProjectVariables,$(1),$(2),$(3),$(4))
-$(call ProjectTargets,$(1),$(2),$(3),$(4))
+$(call ProjectTargets,$(1))
 endef
 
 
