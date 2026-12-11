@@ -117,6 +117,9 @@ BUILDDIR ?= .build
 #   ProjectName_LDLIBS
 DefineProject = $(eval $(call ProjectCommon,$(1),$(2),$(3),$(4)))
 
+# ProjectUnitTest(UnitTestProjectName, UnitTestSourceFolder, BaseProjectName)
+DefineProjectUnitTest = $(eval $(call ProjectUnitTest,$(1),$(2),$(3)))
+
 define ProjectCommon
 $(call ProjectVariablesGlobal,$(1),$(2),$(3),$(4))
 $(call ProjectVariablesTargetSpecific,$(1))
@@ -237,7 +240,6 @@ install-source-gtest:
 
 #### Unit Test project support ####
 
-# ProjectUnitTest(UnitTestProjectName, UnitTestSourceFolder, BaseProjectName)
 define ProjectUnitTest
 # Unit Test Project specific flags
 $(1)_CPPFLAGS ?= $$($(3)_CPPFLAGS) $$($(1)_inputSourceFolderIncludeOptions) -I$(gtest_INCDIR) -I$(gmock_INCDIR)
