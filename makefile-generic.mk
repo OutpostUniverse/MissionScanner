@@ -192,9 +192,6 @@ define ProjectTargetsPhony
 # Define high level targets (project name, not actual output files)
 .PHONY: $(1) intermediate-$(1) clean-$(1) clean-all-$(1) source-$(1)
 
-# Set any dependencies on other projects
-$(1): $$($(1)_dependencies)
-
 # Project specific build rule (for actual output file)
 $(1): $$($(1)_OUTPUT)
 
