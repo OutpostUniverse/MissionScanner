@@ -279,5 +279,6 @@ docker-build-image:
 docker-push:
 	docker login
 	docker tag $(2):latest $(2):$(3)
-	docker push $(2)
+	docker push $(2):$(3)
+	docker push $(2):latest
 endef
