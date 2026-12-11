@@ -121,7 +121,8 @@ endef
 #   ProjectName_LDLIBS
 define ProjectCommon
 $(call ProjectVariables,$(1),$(2),$(3),$(4))
-$(call ProjectTargets,$(1))
+$(call ProjectTargetsReal,$(1))
+$(call ProjectTargetsPhony,$(1))
 endef
 
 
@@ -161,11 +162,8 @@ $(1)_DEPS := $$(patsubst %.o,%.d,$$($(1)_OBJS))
 endef
 
 
-define ProjectTargets
+define ProjectTargetsReal
 ## Project specific build rules and dependencies ##
-
-# Define high level targets (project name, not actual output files)
-.PHONY: $(1) intermediate-$(1) clean-$(1) clean-all-$(1) show-$(1)
 
 # Project build outputs inherit project specific variables
 # Compiled outputs (.o)
@@ -175,20 +173,11 @@ $$($(1)_OBJS): CXXFLAGS := $$($(1)_CXXFLAGS)
 $$($(1)_OUTPUT): LDFLAGS := $$($(1)_LDFLAGS)
 $$($(1)_OUTPUT): LDLIBS := $$($(1)_LDLIBS)
 
-# Set any dependencies on other projects
-$(1): $$($(1)_dependencies)
-
-# Project specific build rule (for actual output file)
-$(1): $$($(1)_OUTPUT)
-
 # Output file depends on all object files (true for .exe, .dll, and .lib)
 # Note: This must be a direct dependency for build rules to pick up input files
 # This rule should not depend on the phony intermediate rule, as it hides inputs
 # Output file also depends on all static library dependencies
 $$($(1)_OUTPUT): $$($(1)_OBJS) $$($(1)_inputs)
-
-# Intermediate target depends on all object files
-intermediate-$(1): $$($(1)_OBJS)
 
 # Object files depend on source and dependency files
 $$($(1)_OBJS): $$($(1)_INTDIR)%.o: $$($(1)_SRCDIR)% $$($(1)_INTDIR)%.d
@@ -196,7 +185,21 @@ $$($(1)_OBJS): $$($(1)_INTDIR)%.o: $$($(1)_SRCDIR)% $$($(1)_INTDIR)%.d
 # Include all generated dependency info
 # (The `wildcard` will filter out files that don't exist to avoid warnings)
 include $$(wildcard $$($(1)_DEPS))
+endef
 
+
+define ProjectTargetsPhony
+# Define high level targets (project name, not actual output files)
+.PHONY: $(1) intermediate-$(1) clean-$(1) clean-all-$(1) show-$(1)
+
+# Set any dependencies on other projects
+$(1): $$($(1)_dependencies)
+
+# Project specific build rule (for actual output file)
+$(1): $$($(1)_OUTPUT)
+
+# Intermediate target depends on all object files
+intermediate-$(1): $$($(1)_OBJS)
 
 ## Project specific clean rules ##
 clean-$(1):
