@@ -111,7 +111,7 @@ BUILDDIR ?= .build
 
 # DefineProject(ProjectName, Output, SourceFindPattern, [Dependencies])
 define DefineProject
-$(eval $(call DefineCppProject,$(1),$(2),$(3),$(4)))
+$(eval $(call ProjectCommon,$(1),$(2),$(3),$(4)))
 endef
 
 # Uses project specific flags (or global defaults without "ProjectName_" prefix):
@@ -119,7 +119,7 @@ endef
 #   ProjectName_CXXFLAGS
 #   ProjectName_LDFLAGS
 #   ProjectName_LDLIBS
-define DefineCppProject
+define ProjectCommon
 
 $(call DefineCppProjectVariables,$(1),$(2),$(3),$(4))
 $(call DefineCppProjectTargets,$(1),$(2),$(3),$(4))
@@ -260,7 +260,7 @@ $(1)_LDFLAGS ?= $$($(3)_LDFLAGS) $$($(1)_inputLibFolderIncludeOptions)
 $(1)_LDLIBS ?= $$($(3)_LDLIBS) $$($(1)_inputLibFileIncludeOptions) $(gtest_LINK_LDLIBS)
 
 # Define the Unit Test project
-$(call DefineCppProject,$(1),$(BUILDDIR)/$(config)/$(1)/unitTest.exe,$(2),$(3))
+$(call ProjectCommon,$(1),$(BUILDDIR)/$(config)/$(1)/unitTest.exe,$(2),$(3))
 
 # Define unit test building rules
 .PHONY: test
