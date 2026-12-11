@@ -7,7 +7,7 @@
 #
 #   projectName_CXXFLAGS := -g
 #
-#   $(eval $(call DefineCppProject,projectName,outputFile.lib,sourceFolder))
+#   $(call DefineProject,projectName,outputFile.lib,sourceFolder)
 
 
 # Default build and clean targets
@@ -48,7 +48,7 @@ CC = $($(config)_CC)
 #### General compile rules ####
 # These rules are for auto depedency tracked rebuilds (with out of source build support).
 # These rules assume dependencies and flags are set elsewhere.
-# See `DefineCppProject` macro for defining project dependencies.
+# See `DefineProject` macro for defining project dependencies.
 
 # Variables to track dependencies
 DEPNAME = $(patsubst %.o,%.d,$@)
@@ -110,6 +110,10 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CXXFLAGS) $(TARG
 BUILDDIR ?= .build
 
 # DefineProject(ProjectName, Output, SourceFindPattern, [Dependencies])
+define DefineProject
+$(eval $(call DefineCppProject,$(1),$(2),$(3),$(4)))
+endef
+
 # Uses project specific flags (or global defaults without "ProjectName_" prefix):
 #   ProjectName_CPPFLAGS
 #   ProjectName_CXXFLAGS
