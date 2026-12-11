@@ -7,7 +7,7 @@
 #
 #   projectName_CXXFLAGS := -g
 #
-#   $(eval $(call DefineCppProject,projectName,outputFile.lib,sourceFolder))
+#   $(call DefineProject,projectName,outputFile.lib,sourceFolder)
 
 
 # Default build and clean targets
@@ -48,7 +48,7 @@ CC = $($(config)_CC)
 #### General compile rules ####
 # These rules are for auto depedency tracked rebuilds (with out of source build support).
 # These rules assume dependencies and flags are set elsewhere.
-# See `DefineCppProject` macro for defining project dependencies.
+# See `DefineProject` macro for defining project dependencies.
 
 # Variables to track dependencies
 DEPNAME = $(patsubst %.o,%.d,$@)
@@ -109,72 +109,61 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CXXFLAGS) $(TARG
 # Set default build directory
 BUILDDIR ?= .build
 
-# DefineProject(ProjectName, Output, SourceFindPattern, [Dependencies])
+# DefineProject(ProjectName, Output, SourceFolder, [Dependencies])
 # Uses project specific flags (or global defaults without "ProjectName_" prefix):
 #   ProjectName_CPPFLAGS
 #   ProjectName_CXXFLAGS
 #   ProjectName_LDFLAGS
 #   ProjectName_LDLIBS
-define DefineCppProject
+DefineProject = $(eval $(call ProjectCommon,$(1),$(2),$(3),$(4)))
 
-$(call DefineCppProjectVariables,$(1),$(2),$(3),$(4))
-$(call DefineCppProjectTargets,$(1),$(2),$(3),$(4))
+# ProjectUnitTest(UnitTestProjectName, UnitTestSourceFolder, BaseProjectName)
+DefineProjectUnitTest = $(eval $(call ProjectUnitTest,$(1),$(2),$(3)))
 
+define ProjectCommon
+$(call ProjectVariablesGlobal,$(1),$(2),$(3),$(4))
+$(call ProjectVariablesTargetSpecific,$(1))
+$(call ProjectTargetsReal,$(1))
+$(call ProjectTargetsPhony,$(1))
+$(call ProjectTargetsChained,$(1))
 endef
 
 
-define DefineCppProjectVariables
+define ProjectVariablesGlobal
+# Parameters
+$(1)_OUTPUT := $(2)
+$(1)_SRCDIR := $(3)
+$(1)_dependencies := $(4)
 
-## Determine include and linking requirements for dependencies
-
-# Determine source folders of dependencies for header includes
+# Source folders of dependencies for header includes
 $(1)_inputSourceFolders := $(foreach dep,$(4),$$($(dep)_SRCDIR))
 $(1)_inputSourceFolderIncludeOptions := $(foreach dep,$(4),-I$$($(dep)_SRCDIR))
 
-# Determine ouputs of dependencies, and filter for .lib files
+# Outputs of dependencies
 $(1)_inputs := $(foreach dep,$(4),$$($(dep)_OUTPUT))
-$(1)_inputLibs := $$(filter %.lib,$$($(1)_inputs)) $$(filter %.dll,$$($(1)_inputs))
-# Convert to folder list and library list
-$(1)_inputLibFolders := $$(dir $$($(1)_inputLibs))
-$(1)_inputLibFiles := $$(notdir $$($(1)_inputLibs))
-# Convert to list of libraries to list of includes
-$(1)_inputLibFolderIncludeOptions := $$(foreach folder,$$($(1)_inputLibFolders),-L$$(folder))
-$(1)_inputLibFileIncludeOptions := $$(foreach lib,$$(basename $$($(1)_inputLibFiles)),-l$$(lib))
 
-## Define project specific variables ##
-
-# Project specific flags
+# Toolchain flags
 $(1)_CPPFLAGS ?= $(CPPFLAGS) $$($(1)_DEFINES) $$($(1)_inputSourceFolderIncludeOptions)
 $(1)_CXXFLAGS ?= $(CXXFLAGS)
-$(1)_LDFLAGS ?= $(LDFLAGS) $$($(1)_inputLibFolderIncludeOptions)
-$(1)_LDLIBS ?= $(LDLIBS) $$($(1)_inputLibFileIncludeOptions)
+$(1)_LDFLAGS ?= $(LDFLAGS)
+$(1)_LDLIBS ?= $(LDLIBS)
 
-# Project specific source folder, intermediate folder, and output file
 $(1)_INTDIR := $(BUILDDIR)/$(config)/$(1)/
-$(1)_OUTPUT := $(2)
-$(1)_SRCFINDPATTERN := $(3)
-$(1)_SRCDIR := $(dir $(3))
 
-# Project specific source files (directory scan)
-$(1)_c_SRCS := $$(shell find $$($(1)_SRCFINDPATTERN) -name '*.c')
-$(1)_cpp_SRCS := $$(shell find $$($(1)_SRCFINDPATTERN) -name '*.cpp')
-$(1)_asm_SRCS := $$(shell find $$($(1)_SRCFINDPATTERN) -name '*.asm')
-# Collect list of all source files
+# Source files (directory scan)
+$(1)_c_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.c')
+$(1)_cpp_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.cpp')
+$(1)_asm_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.asm')
+# Source files (combined list)
 $(1)_SRCS := $$($(1)_c_SRCS) $$($(1)_cpp_SRCS) $$($(1)_asm_SRCS)
-# Build list of intermediate files (object and dependency files)
+
+# Intermediate files (object and dependency files)
 $(1)_OBJS := $$(patsubst $$($(1)_SRCDIR)%,$$($(1)_INTDIR)%.o,$$($(1)_SRCS))
 $(1)_DEPS := $$(patsubst %.o,%.d,$$($(1)_OBJS))
-
 endef
 
 
-define DefineCppProjectTargets
-
-## Project specific build rules and dependencies ##
-
-# Define high level targets (project name, not actual output files)
-.PHONY: $(1) intermediate-$(1) clean-$(1) clean-all-$(1) show-$(1)
-
+define ProjectVariablesTargetSpecific
 # Project build outputs inherit project specific variables
 # Compiled outputs (.o)
 $$($(1)_OBJS): CPPFLAGS := $$($(1)_CPPFLAGS)
@@ -182,21 +171,14 @@ $$($(1)_OBJS): CXXFLAGS := $$($(1)_CXXFLAGS)
 # Linked outputs (.exe, .dll)  (not used by .lib)
 $$($(1)_OUTPUT): LDFLAGS := $$($(1)_LDFLAGS)
 $$($(1)_OUTPUT): LDLIBS := $$($(1)_LDLIBS)
+endef
 
-# Set any dependencies on other projects
-$(1): $(4)
 
-# Project specific build rule (for actual output file)
-$(1): $$($(1)_OUTPUT)
-
-# Output file depends on all object files (true for .exe, .dll, and .lib)
-# Note: This must be a direct dependency for build rules to pick up input files
-# This rule should not depend on the phony intermediate rule, as it hides inputs
-# Output file also depends on all static library dependencies
-$$($(1)_OUTPUT): $$($(1)_OBJS) $$($(1)_inputLibs)
-
-# Intermediate target depends on all object files
-intermediate-$(1): $$($(1)_OBJS)
+define ProjectTargetsReal
+# Output may be executable (.exe), shared library (.dll, .so), or static library (.lib, .a)
+# All outputs depend on project object files, and may depend on static library inputs
+# Real dependencies must be listed, as phony intermediate rules hide dependencies
+$$($(1)_OUTPUT): $$($(1)_OBJS) $$($(1)_inputs)
 
 # Object files depend on source and dependency files
 $$($(1)_OBJS): $$($(1)_INTDIR)%.o: $$($(1)_SRCDIR)% $$($(1)_INTDIR)%.d
@@ -204,7 +186,18 @@ $$($(1)_OBJS): $$($(1)_INTDIR)%.o: $$($(1)_SRCDIR)% $$($(1)_INTDIR)%.d
 # Include all generated dependency info
 # (The `wildcard` will filter out files that don't exist to avoid warnings)
 include $$(wildcard $$($(1)_DEPS))
+endef
 
+
+define ProjectTargetsPhony
+# Define high level targets (project name, not actual output files)
+.PHONY: $(1) intermediate-$(1) clean-$(1) clean-all-$(1) source-$(1)
+
+# Project specific build rule (for actual output file)
+$(1): $$($(1)_OUTPUT)
+
+# Intermediate target depends on all object files
+intermediate-$(1): $$($(1)_OBJS)
 
 ## Project specific clean rules ##
 clean-$(1):
@@ -212,19 +205,20 @@ clean-$(1):
 clean-all-$(1): clean-$(1)
 	rm -f "$$($(1)_OUTPUT)"
 
-# Master clean rules clean this project
-clean: clean-$(1)
-clean-all: clean-all-$(1)
-
-
 # Simple rule to show source files found in scan of project folder
 source-$(1):
 	@printf "\nProject source files: $(1)\n"
 	@printf "\n$$(strip $$($(1)_SRCS))\n\n" | sed -e 's/ /\n  /g; s/^/  /'
+endef
+
+
+define ProjectTargetsChained
+# Master clean rules clean this project
+clean: clean-$(1)
+clean-all: clean-all-$(1)
 
 # Show source files for every configured project
 source: source-$(1)
-
 endef
 
 
@@ -246,17 +240,15 @@ install-source-gtest:
 
 #### Unit Test project support ####
 
-# DefineUnitTestProject(UnitTestProjectName, UnitTestSourceFolder, BaseProjectName)
-define DefineUnitTestProject
-
+define ProjectUnitTest
 # Unit Test Project specific flags
 $(1)_CPPFLAGS ?= $$($(3)_CPPFLAGS) $$($(1)_inputSourceFolderIncludeOptions) -I$(gtest_INCDIR) -I$(gmock_INCDIR)
 $(1)_CXXFLAGS ?= $$($(3)_CXXFLAGS)
-$(1)_LDFLAGS ?= $$($(3)_LDFLAGS) $$($(1)_inputLibFolderIncludeOptions)
-$(1)_LDLIBS ?= $$($(3)_LDLIBS) $$($(1)_inputLibFileIncludeOptions) $(gtest_LINK_LDLIBS)
+$(1)_LDFLAGS ?= $$($(3)_LDFLAGS)
+$(1)_LDLIBS ?= $$($(3)_LDLIBS) $(gtest_LINK_LDLIBS)
 
 # Define the Unit Test project
-$(call DefineCppProject,$(1),$(BUILDDIR)/$(config)/$(1)/unitTest.exe,$(2),$(3))
+$(call ProjectCommon,$(1),$(BUILDDIR)/$(config)/$(1)/unitTest.exe,$(2),$(3))
 
 # Define unit test building rules
 .PHONY: test
@@ -270,22 +262,23 @@ check-$(1): $(1)
 	$(gtest_$(config)_RUNPREFIX) "$$($(1)_OUTPUT)"
 # Master rule to run all unit tests
 check: check-$(1)
-
 endef
 
 
 #### Docker commands ####
 # Used to build and publish Docker images, which set a standard build/test environment
 
-# DefineDockerImage(imageBuildFolder, imageTagName, imageTagVersion)
-define DefineDockerImage
+# DefineProjectDockerImage(imageBuildFolder, imageTagName, imageTagVersion)
+DefineProjectDockerImage = $(eval $(call ProjectDockerImage,$(1),$(2),$(3)))
 
+define ProjectDockerImage
 .PHONY: docker-build-image docker-push
 
 docker-build-image:
-	docker build "$(1)" --tag $(2):latest --tag $(2):$(3)
+	docker build "$(1)" --tag $(2):latest
 docker-push:
 	docker login
-	docker push $(2)
-
+	docker tag $(2):latest $(2):$(3)
+	docker push $(2):$(3)
+	docker push $(2):latest
 endef
