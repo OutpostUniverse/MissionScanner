@@ -174,12 +174,9 @@ endef
 
 
 define ProjectTargetsReal
-## Project specific build rules and dependencies ##
-
-# Output file depends on all object files (true for .exe, .dll, and .lib)
-# Note: This must be a direct dependency for build rules to pick up input files
-# This rule should not depend on the phony intermediate rule, as it hides inputs
-# Output file also depends on all static library dependencies
+# Output may be executable (.exe), shared library (.dll, .so), or static library (.lib, .a)
+# All outputs depend on project object files, and may depend on static library inputs
+# Real dependencies must be listed, as phony intermediate rules hide dependencies
 $$($(1)_OUTPUT): $$($(1)_OBJS) $$($(1)_inputs)
 
 # Object files depend on source and dependency files
