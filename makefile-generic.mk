@@ -129,12 +129,16 @@ endef
 
 
 define ProjectVariablesGlobal
+# Parameters
+$(1)_OUTPUT := $(2)
+$(1)_SRCDIR := $(3)
+$(1)_dependencies := $(4)
+
 # Source folders of dependencies for header includes
 $(1)_inputSourceFolders := $(foreach dep,$(4),$$($(dep)_SRCDIR))
 $(1)_inputSourceFolderIncludeOptions := $(foreach dep,$(4),-I$$($(dep)_SRCDIR))
 
 # Outputs of dependencies
-$(1)_dependencies := $(4)
 $(1)_inputs := $(foreach dep,$(4),$$($(dep)_OUTPUT))
 
 # Toolchain flags
@@ -144,8 +148,6 @@ $(1)_LDFLAGS ?= $(LDFLAGS)
 $(1)_LDLIBS ?= $(LDLIBS)
 
 $(1)_INTDIR := $(BUILDDIR)/$(config)/$(1)/
-$(1)_OUTPUT := $(2)
-$(1)_SRCDIR := $(3)
 
 # Source files (directory scan)
 $(1)_c_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.c')
