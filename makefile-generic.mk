@@ -121,6 +121,7 @@ endef
 #   ProjectName_LDLIBS
 define ProjectCommon
 $(call ProjectVariablesGlobal,$(1),$(2),$(3),$(4))
+$(call ProjectVariablesTargetSpecific,$(1))
 $(call ProjectTargetsReal,$(1))
 $(call ProjectTargetsPhony,$(1))
 $(call ProjectTargetsChained,$(1))
@@ -163,9 +164,7 @@ $(1)_DEPS := $$(patsubst %.o,%.d,$$($(1)_OBJS))
 endef
 
 
-define ProjectTargetsReal
-## Project specific build rules and dependencies ##
-
+define ProjectVariablesTargetSpecific
 # Project build outputs inherit project specific variables
 # Compiled outputs (.o)
 $$($(1)_OBJS): CPPFLAGS := $$($(1)_CPPFLAGS)
@@ -173,6 +172,11 @@ $$($(1)_OBJS): CXXFLAGS := $$($(1)_CXXFLAGS)
 # Linked outputs (.exe, .dll)  (not used by .lib)
 $$($(1)_OUTPUT): LDFLAGS := $$($(1)_LDFLAGS)
 $$($(1)_OUTPUT): LDLIBS := $$($(1)_LDLIBS)
+endef
+
+
+define ProjectTargetsReal
+## Project specific build rules and dependencies ##
 
 # Output file depends on all object files (true for .exe, .dll, and .lib)
 # Note: This must be a direct dependency for build rules to pick up input files
