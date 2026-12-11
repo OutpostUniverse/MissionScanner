@@ -120,14 +120,14 @@ endef
 #   ProjectName_LDFLAGS
 #   ProjectName_LDLIBS
 define ProjectCommon
-$(call ProjectVariables,$(1),$(2),$(3),$(4))
+$(call ProjectVariablesGlobal,$(1),$(2),$(3),$(4))
 $(call ProjectTargetsReal,$(1))
 $(call ProjectTargetsPhony,$(1))
 $(call ProjectTargetsChained,$(1))
 endef
 
 
-define ProjectVariables
+define ProjectVariablesGlobal
 ## Determine include and linking requirements for dependencies
 
 # Determine source folders of dependencies for header includes
