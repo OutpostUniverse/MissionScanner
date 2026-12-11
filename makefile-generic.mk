@@ -133,6 +133,7 @@ $(1)_inputSourceFolders := $(foreach dep,$(4),$$($(dep)_SRCDIR))
 $(1)_inputSourceFolderIncludeOptions := $(foreach dep,$(4),-I$$($(dep)_SRCDIR))
 
 # Determine ouputs of dependencies
+$(1)_dependencies := $(4)
 $(1)_inputs := $(foreach dep,$(4),$$($(dep)_OUTPUT))
 
 ## Define project specific variables ##
@@ -175,7 +176,7 @@ $$($(1)_OUTPUT): LDFLAGS := $$($(1)_LDFLAGS)
 $$($(1)_OUTPUT): LDLIBS := $$($(1)_LDLIBS)
 
 # Set any dependencies on other projects
-$(1): $(4)
+$(1): $$($(1)_dependencies)
 
 # Project specific build rule (for actual output file)
 $(1): $$($(1)_OUTPUT)
