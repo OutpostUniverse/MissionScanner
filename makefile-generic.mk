@@ -275,8 +275,9 @@ define ProjectDockerImage
 .PHONY: docker-build-image docker-push
 
 docker-build-image:
-	docker build "$(1)" --tag $(2):latest --tag $(2):$(3)
+	docker build "$(1)" --tag $(2):latest
 docker-push:
 	docker login
+	docker tag $(2):latest $(2):$(3)
 	docker push $(2)
 endef
