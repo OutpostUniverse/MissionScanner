@@ -51,7 +51,7 @@ CC = $($(config)_CC)
 # See `DefineProject` macro for defining project dependencies.
 
 # Variables to track dependencies
-DEPNAME = $(patsubst %.o,%.dep,$@)
+DEPNAME = $(@:.o=.dep)
 DEPFLAGS = -MT $@ -MD -MP -MF $(@:.o=.d)
 POSTCOMPILE = mv -f $(@:.o=.d) $(DEPNAME) && touch $@
 
