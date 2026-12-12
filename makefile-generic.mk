@@ -51,7 +51,7 @@ CC = $($(config)_CC)
 # See `DefineProject` macro for defining project dependencies.
 
 # Variables to track dependencies
-DEPFLAGS = -MT $@ -MD -MP -MF $(@:.o=.d)
+DEPFLAGS = -MT $@ -MD -MP
 POSTCOMPILE = mv -f $(@:.o=.d) $(@:.o=.dep) && touch $@
 
 # Variable to create missing output folders
