@@ -51,9 +51,8 @@ CC = $($(config)_CC)
 # See `DefineProject` macro for defining project dependencies.
 
 # Variables to track dependencies
-DEPNAME = $(patsubst %.o,%.d,$@)
-DEPFLAGS = -MT $@ -MD -MP -MF $(DEPNAME).temp
-POSTCOMPILE = mv -f $(DEPNAME).temp $(DEPNAME) && touch $@
+DEPFLAGS = -MD -MP
+POSTCOMPILE = mv -f $(@:.o=.d) $(@:.o=.dep) && touch $@
 
 # Variable to create missing output folders
 MKDIR = mkdir -p "$(@D)"
@@ -95,8 +94,8 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CXXFLAGS) $(TARG
 
 # Ensure missing dependency files don't generate a warning
 # (Missing dependency files will cause a rebuild of the associated source file)
-.PRECIOUS: %.d
-%.d: ;
+.PRECIOUS: %.dep
+%.dep: ;
 
 
 #### Project auto dependency support ####
@@ -159,7 +158,7 @@ $(1)_SRCS := $$($(1)_c_SRCS) $$($(1)_cpp_SRCS) $$($(1)_asm_SRCS)
 
 # Intermediate files (object and dependency files)
 $(1)_OBJS := $$(patsubst $$($(1)_SRCDIR)%,$$($(1)_INTDIR)%.o,$$($(1)_SRCS))
-$(1)_DEPS := $$(patsubst %.o,%.d,$$($(1)_OBJS))
+$(1)_DEPS := $$(patsubst %.o,%.dep,$$($(1)_OBJS))
 endef
 
 
@@ -181,7 +180,7 @@ define ProjectTargetsReal
 $$($(1)_OUTPUT): $$($(1)_OBJS) $$($(1)_inputs)
 
 # Object files depend on source and dependency files
-$$($(1)_OBJS): $$($(1)_INTDIR)%.o: $$($(1)_SRCDIR)% $$($(1)_INTDIR)%.d
+$$($(1)_OBJS): $$($(1)_INTDIR)%.o: $$($(1)_SRCDIR)% $$($(1)_INTDIR)%.dep
 
 # Include all generated dependency info
 # (The `wildcard` will filter out files that don't exist to avoid warnings)
