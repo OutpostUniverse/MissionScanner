@@ -136,11 +136,11 @@ $(1)_SRCDIR := $(3)
 $(1)_dependencies := $(4)
 
 # Source folders of dependencies for header includes
-$(1)_inputSourceFolders := $(foreach dep,$(4),$$($(dep)_SRCDIR))
-$(1)_inputSourceFolderIncludeOptions := $(foreach dep,$(4),-I$$($(dep)_SRCDIR))
+$(1)_inputSourceFolders := $$(foreach dep,$(4),$$($$(dep)_SRCDIR))
+$(1)_inputSourceFolderIncludeOptions := $$(foreach dep,$(4),-I$$($$(dep)_SRCDIR))
 
 # Outputs of dependencies
-$(1)_inputs := $(foreach dep,$(4),$$($(dep)_OUTPUT))
+$(1)_inputs := $$(foreach dep,$(4),$$($$(dep)_OUTPUT))
 
 # Toolchain flags
 $(1)_CPPFLAGS ?= $(CPPFLAGS) $$($(1)_DEFINES) $$($(1)_inputSourceFolderIncludeOptions)
