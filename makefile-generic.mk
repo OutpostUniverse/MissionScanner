@@ -52,8 +52,8 @@ CC = $($(config)_CC)
 
 # Variables to track dependencies
 DEPNAME = $(patsubst %.o,%.dep,$@)
-DEPFLAGS = -MT $@ -MD -MP -MF $(DEPNAME).temp
-POSTCOMPILE = mv -f $(DEPNAME).temp $(DEPNAME) && touch $@
+DEPFLAGS = -MT $@ -MD -MP -MF $(DEPNAME:.dep=.d)
+POSTCOMPILE = mv -f $(DEPNAME:.dep=.d) $(DEPNAME) && touch $@
 
 # Variable to create missing output folders
 MKDIR = mkdir -p "$(@D)"
