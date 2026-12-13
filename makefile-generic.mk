@@ -131,12 +131,12 @@ endef
 define ProjectVariablesGlobal
 # Parameters
 $(1)_outputFile := $(2)
-$(1)_SRCDIR := $(3)
+$(1)_sourceDir := $(3)
 $(1)_dependencies := $(4)
 
 # Source folders of dependencies for header includes
-$(1)_inputSourceFolders := $$(foreach dep,$$($(1)_dependencies),$$($$(dep)_SRCDIR))
-$(1)_inputSourceFolderIncludeOptions := $$(foreach dep,$$($(1)_dependencies),-I$$($$(dep)_SRCDIR))
+$(1)_inputSourceFolders := $$(foreach dep,$$($(1)_dependencies),$$($$(dep)_sourceDir))
+$(1)_inputSourceFolderIncludeOptions := $$(foreach dep,$$($(1)_dependencies),-I$$($$(dep)_sourceDir))
 
 # Outputs of dependencies
 $(1)_inputs := $$(foreach dep,$$($(1)_dependencies),$$($$(dep)_outputFile))
@@ -150,14 +150,14 @@ $(1)_LDLIBS ?= $(LDLIBS)
 $(1)_INTDIR := $(BUILDDIR)/$(config)/$(1)/
 
 # Source files (directory scan)
-$(1)_c_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.c')
-$(1)_cpp_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.cpp')
-$(1)_asm_SRCS := $$(shell find $$($(1)_SRCDIR) -name '*.asm')
+$(1)_c_SRCS := $$(shell find $$($(1)_sourceDir) -name '*.c')
+$(1)_cpp_SRCS := $$(shell find $$($(1)_sourceDir) -name '*.cpp')
+$(1)_asm_SRCS := $$(shell find $$($(1)_sourceDir) -name '*.asm')
 # Source files (combined list)
 $(1)_SRCS := $$($(1)_c_SRCS) $$($(1)_cpp_SRCS) $$($(1)_asm_SRCS)
 
 # Intermediate files (object and dependency files)
-$(1)_OBJS := $$(patsubst $$($(1)_SRCDIR)%,$$($(1)_INTDIR)%.o,$$($(1)_SRCS))
+$(1)_OBJS := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_INTDIR)%.o,$$($(1)_SRCS))
 $(1)_DEPS := $$(patsubst %.o,%.dep,$$($(1)_OBJS))
 endef
 
@@ -180,7 +180,7 @@ define ProjectTargetsReal
 $$($(1)_outputFile): $$($(1)_OBJS) $$($(1)_inputs)
 
 # Object files depend on source and dependency files
-$$($(1)_OBJS): $$($(1)_INTDIR)%.o: $$($(1)_SRCDIR)% $$($(1)_INTDIR)%.dep
+$$($(1)_OBJS): $$($(1)_INTDIR)%.o: $$($(1)_sourceDir)% $$($(1)_INTDIR)%.dep
 
 # Include all generated dependency info
 # (The `wildcard` will filter out files that don't exist to avoid warnings)
