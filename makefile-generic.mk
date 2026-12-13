@@ -130,7 +130,7 @@ endef
 
 define ProjectVariablesGlobal
 # Parameters
-$(1)_OUTPUT := $(2)
+$(1)_outputFile := $(2)
 $(1)_SRCDIR := $(3)
 $(1)_dependencies := $(4)
 
@@ -139,7 +139,7 @@ $(1)_inputSourceFolders := $$(foreach dep,$$($(1)_dependencies),$$($$(dep)_SRCDI
 $(1)_inputSourceFolderIncludeOptions := $$(foreach dep,$$($(1)_dependencies),-I$$($$(dep)_SRCDIR))
 
 # Outputs of dependencies
-$(1)_inputs := $$(foreach dep,$$($(1)_dependencies),$$($$(dep)_OUTPUT))
+$(1)_inputs := $$(foreach dep,$$($(1)_dependencies),$$($$(dep)_outputFile))
 
 # Toolchain flags
 $(1)_CPPFLAGS ?= $(CPPFLAGS) $$($(1)_DEFINES) $$($(1)_inputSourceFolderIncludeOptions)
@@ -168,8 +168,8 @@ define ProjectVariablesTargetSpecific
 $$($(1)_OBJS): CPPFLAGS := $$($(1)_CPPFLAGS)
 $$($(1)_OBJS): CXXFLAGS := $$($(1)_CXXFLAGS)
 # Linked outputs (.exe, .dll)  (not used by .lib)
-$$($(1)_OUTPUT): LDFLAGS := $$($(1)_LDFLAGS)
-$$($(1)_OUTPUT): LDLIBS := $$($(1)_LDLIBS)
+$$($(1)_outputFile): LDFLAGS := $$($(1)_LDFLAGS)
+$$($(1)_outputFile): LDLIBS := $$($(1)_LDLIBS)
 endef
 
 
@@ -177,7 +177,7 @@ define ProjectTargetsReal
 # Output may be executable (.exe), shared library (.dll, .so), or static library (.lib, .a)
 # All outputs depend on project object files, and may depend on static library inputs
 # Real dependencies must be listed, as phony intermediate rules hide dependencies
-$$($(1)_OUTPUT): $$($(1)_OBJS) $$($(1)_inputs)
+$$($(1)_outputFile): $$($(1)_OBJS) $$($(1)_inputs)
 
 # Object files depend on source and dependency files
 $$($(1)_OBJS): $$($(1)_INTDIR)%.o: $$($(1)_SRCDIR)% $$($(1)_INTDIR)%.dep
@@ -193,7 +193,7 @@ define ProjectTargetsPhony
 .PHONY: $(1) intermediate-$(1) clean-$(1) clean-all-$(1) source-$(1)
 
 # Project specific build rule (for actual output file)
-$(1): $$($(1)_OUTPUT)
+$(1): $$($(1)_outputFile)
 
 # Intermediate target depends on all object files
 intermediate-$(1): $$($(1)_OBJS)
@@ -202,7 +202,7 @@ intermediate-$(1): $$($(1)_OBJS)
 clean-$(1):
 	rm -fr "$$($(1)_INTDIR)"
 clean-all-$(1): clean-$(1)
-	rm -f "$$($(1)_OUTPUT)"
+	rm -f "$$($(1)_outputFile)"
 
 # Simple rule to show source files found in scan of project folder
 source-$(1):
@@ -258,7 +258,7 @@ test: $(1)
 .PHONY: check check-$(1)
 # Rule to run this specific unit test
 check-$(1): $(1)
-	$(gtest_$(config)_RUNPREFIX) "$$($(1)_OUTPUT)"
+	$(gtest_$(config)_RUNPREFIX) "$$($(1)_outputFile)"
 # Master rule to run all unit tests
 check: check-$(1)
 endef
