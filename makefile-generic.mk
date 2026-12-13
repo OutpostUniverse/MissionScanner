@@ -147,7 +147,7 @@ $(1)_CXXFLAGS ?= $(CXXFLAGS)
 $(1)_LDFLAGS ?= $(LDFLAGS)
 $(1)_LDLIBS ?= $(LDLIBS)
 
-$(1)_INTDIR := $(BUILDDIR)/$(config)/$(1)/
+$(1)_intermediateDir := $(BUILDDIR)/$(config)/$(1)/
 
 # Source files (directory scan)
 $(1)_c_SRCS := $$(shell find $$($(1)_sourceDir) -name '*.c')
@@ -157,7 +157,7 @@ $(1)_asm_SRCS := $$(shell find $$($(1)_sourceDir) -name '*.asm')
 $(1)_SRCS := $$($(1)_c_SRCS) $$($(1)_cpp_SRCS) $$($(1)_asm_SRCS)
 
 # Intermediate files (object and dependency files)
-$(1)_OBJS := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_INTDIR)%.o,$$($(1)_SRCS))
+$(1)_OBJS := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_intermediateDir)%.o,$$($(1)_SRCS))
 $(1)_DEPS := $$(patsubst %.o,%.dep,$$($(1)_OBJS))
 endef
 
@@ -180,7 +180,7 @@ define ProjectTargetsReal
 $$($(1)_outputFile): $$($(1)_OBJS) $$($(1)_inputs)
 
 # Object files depend on source and dependency files
-$$($(1)_OBJS): $$($(1)_INTDIR)%.o: $$($(1)_sourceDir)% $$($(1)_INTDIR)%.dep
+$$($(1)_OBJS): $$($(1)_intermediateDir)%.o: $$($(1)_sourceDir)% $$($(1)_intermediateDir)%.dep
 
 # Include all generated dependency info
 # (The `wildcard` will filter out files that don't exist to avoid warnings)
@@ -200,7 +200,7 @@ intermediate-$(1): $$($(1)_OBJS)
 
 ## Project specific clean rules ##
 clean-$(1):
-	rm -fr "$$($(1)_INTDIR)"
+	rm -fr "$$($(1)_intermediateDir)"
 clean-all-$(1): clean-$(1)
 	rm -f "$$($(1)_outputFile)"
 
