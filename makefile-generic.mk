@@ -148,7 +148,8 @@ $(1)_CXXFLAGS ?= $(CXXFLAGS)
 $(1)_LDFLAGS ?= $(LDFLAGS)
 $(1)_LDLIBS ?= $(LDLIBS)
 
-$(1)_intermediateDir := $(buildDir)/$(config)/$(1)/intermediate/
+$(1)_outputDir := $(buildDir)/$(config)/$(1)/
+$(1)_intermediateDir := $$($(1)_outputDir)intermediate/
 
 # Source files (directory scan)
 $(1)_sourceFiles_c := $$(shell find $$($(1)_sourceDir) -name '*.c')
