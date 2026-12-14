@@ -69,7 +69,7 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(dependencyFlags) $(CPPFLAGS) $(CXXFLAGS)
 
 ## Rules to build various final target ouputs ##
 
-%.exe:
+%:
 	@$(createOutputDir)
 	$(CXX) -o "$@" $^ $(LDFLAGS) $(LDLIBS)
 
