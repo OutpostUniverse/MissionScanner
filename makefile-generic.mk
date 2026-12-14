@@ -36,6 +36,8 @@ clang_CC := clang
 mingw_CXX := i686-w64-mingw32-g++
 mingw_CC := i686-w64-mingw32-gcc
 
+mingw_runPrefix := wine
+
 
 # Set default config name
 config ?= default
@@ -226,8 +228,6 @@ gtest_includeDir := /usr/src/googletest/googletest/include/
 gmock_includeDir := /usr/src/googletest/googlemock/include/
 
 gtest_link_LDLIBS := -lgmock_main -lgtest -lgmock
-
-mingw_runPrefix := wine
 
 .PHONY: install-source-gtest
 
