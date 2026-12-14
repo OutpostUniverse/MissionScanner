@@ -32,10 +32,10 @@ clean-all: clean-all-op2utility
 
 $(call DefineProject,missionScanner,missionScanner.exe,appMissionScanner/)
 
-missionScanner.exe: | op2utility
+$(missionScanner_outputFile): | op2utility
 
 
 .PHONY: run
 
 run:
-	./missionScanner.exe "$(Outpost2Path)"
+	./$(missionScanner_outputFile) "$(Outpost2Path)"
