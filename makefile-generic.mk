@@ -51,15 +51,15 @@ CC = $($(config)_CC)
 # See `DefineProject` macro for defining project dependencies.
 
 # Variables to track dependencies
-DEPFLAGS = -MD -MP
+dependencyFlags = -MD -MP
 POSTCOMPILE = mv -f $(@:.o=.d) $(@:.o=.dep) && touch $@
 
 # Variable to create missing output folders
 MKDIR = mkdir -p "$(@D)"
 
 # Main source language compile rules (with dependency generation where possible)
-COMPILE.c = $(CC) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CFLAGS) $(TARGET_ARCH) -c $<
-COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(DEPFLAGS) $(CPPFLAGS) $(CXXFLAGS) $(TARGET_ARCH) -c $<
+COMPILE.c = $(CC) $(OUTPUT_OPTION) $(dependencyFlags) $(CPPFLAGS) $(CFLAGS) $(TARGET_ARCH) -c $<
+COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(dependencyFlags) $(CPPFLAGS) $(CXXFLAGS) $(TARGET_ARCH) -c $<
 
 # Clear suffix rules
 # This prevents confusing error messages when a target name is mistyped
