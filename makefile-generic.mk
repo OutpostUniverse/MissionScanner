@@ -50,11 +50,11 @@ CC = $($(config)_CC)
 # These rules assume dependencies and flags are set elsewhere.
 # See `DefineProject` macro for defining project dependencies.
 
+createOutputDir = mkdir -p "$(@D)"
+
 # Variables to track dependencies
 dependencyFlags = -MD -MP
 dependencyPostCompile = mv -f $(@:.o=.d) $(@:.o=.dep) && touch $@
-
-createOutputDir = mkdir -p "$(@D)"
 
 # Main source language compile rules (with dependency generation where possible)
 COMPILE.c = $(CC) $(OUTPUT_OPTION) $(dependencyFlags) $(CPPFLAGS) $(CFLAGS) $(TARGET_ARCH) -c $<
