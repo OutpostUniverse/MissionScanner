@@ -150,11 +150,11 @@ $(1)_LDLIBS ?= $(LDLIBS)
 $(1)_intermediateDir := $(BUILDDIR)/$(config)/$(1)/
 
 # Source files (directory scan)
-$(1)_c_SRCS := $$(shell find $$($(1)_sourceDir) -name '*.c')
-$(1)_cpp_SRCS := $$(shell find $$($(1)_sourceDir) -name '*.cpp')
-$(1)_asm_SRCS := $$(shell find $$($(1)_sourceDir) -name '*.asm')
+$(1)_sourceFiles_c := $$(shell find $$($(1)_sourceDir) -name '*.c')
+$(1)_sourceFiles_cpp := $$(shell find $$($(1)_sourceDir) -name '*.cpp')
+$(1)_sourceFiles_asm := $$(shell find $$($(1)_sourceDir) -name '*.asm')
 # Source files (combined list)
-$(1)_SRCS := $$($(1)_c_SRCS) $$($(1)_cpp_SRCS) $$($(1)_asm_SRCS)
+$(1)_SRCS := $$($(1)_sourceFiles_c) $$($(1)_sourceFiles_cpp) $$($(1)_sourceFiles_asm)
 
 # Intermediate files (object and dependency files)
 $(1)_OBJS := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_intermediateDir)%.o,$$($(1)_SRCS))
