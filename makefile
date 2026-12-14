@@ -38,4 +38,4 @@ $(missionScanner_outputFile): | op2utility
 .PHONY: run
 
 run:
-	./$(missionScanner_outputFile) "$(Outpost2Path)"
+	"./$(missionScanner_outputFile)" "$(Outpost2Path)"
