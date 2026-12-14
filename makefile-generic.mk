@@ -154,10 +154,10 @@ $(1)_sourceFiles_c := $$(shell find $$($(1)_sourceDir) -name '*.c')
 $(1)_sourceFiles_cpp := $$(shell find $$($(1)_sourceDir) -name '*.cpp')
 $(1)_sourceFiles_asm := $$(shell find $$($(1)_sourceDir) -name '*.asm')
 # Source files (combined list)
-$(1)_SRCS := $$($(1)_sourceFiles_c) $$($(1)_sourceFiles_cpp) $$($(1)_sourceFiles_asm)
+$(1)_sourceFiles := $$($(1)_sourceFiles_c) $$($(1)_sourceFiles_cpp) $$($(1)_sourceFiles_asm)
 
 # Intermediate files (object and dependency files)
-$(1)_OBJS := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_intermediateDir)%.o,$$($(1)_SRCS))
+$(1)_OBJS := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_intermediateDir)%.o,$$($(1)_sourceFiles))
 $(1)_DEPS := $$(patsubst %.o,%.dep,$$($(1)_OBJS))
 endef
 
@@ -207,7 +207,7 @@ clean-all-$(1): clean-$(1)
 # Simple rule to show source files found in scan of project folder
 source-$(1):
 	@printf "\nProject source files: $(1)\n"
-	@printf "\n$$(strip $$($(1)_SRCS))\n\n" | sed -e 's/ /\n  /g; s/^/  /'
+	@printf "\n$$(strip $$($(1)_sourceFiles))\n\n" | sed -e 's/ /\n  /g; s/^/  /'
 endef
 
 
