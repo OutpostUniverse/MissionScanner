@@ -158,7 +158,7 @@ $(1)_sourceFiles := $$($(1)_sourceFiles_c) $$($(1)_sourceFiles_cpp) $$($(1)_sour
 
 # Intermediate files (object and dependency files)
 $(1)_objectFiles := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_intermediateDir)%.o,$$($(1)_sourceFiles))
-$(1)_DEPS := $$(patsubst %.o,%.dep,$$($(1)_objectFiles))
+$(1)_dependencyFiles := $$(patsubst %.o,%.dep,$$($(1)_objectFiles))
 endef
 
 
@@ -184,7 +184,7 @@ $$($(1)_objectFiles): $$($(1)_intermediateDir)%.o: $$($(1)_sourceDir)% $$($(1)_i
 
 # Include all generated dependency info
 # (The `wildcard` will filter out files that don't exist to avoid warnings)
-include $$(wildcard $$($(1)_DEPS))
+include $$(wildcard $$($(1)_dependencyFiles))
 endef
 
 
