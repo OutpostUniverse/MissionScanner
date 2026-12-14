@@ -27,12 +27,12 @@ clean-op2utility:
 clean-all-op2utility:
 	$(MAKE) -C OP2Utility/ CXX="$(CXX)" clean-all
 
-missionScanner.exe: | op2utility
-
 clean: clean-op2utility
 clean-all: clean-all-op2utility
 
 $(call DefineProject,missionScanner,missionScanner.exe,appMissionScanner/)
+
+missionScanner.exe: | op2utility
 
 
 .PHONY: run
