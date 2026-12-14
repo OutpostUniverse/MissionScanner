@@ -30,7 +30,7 @@ clean-all-op2utility:
 clean: clean-op2utility
 clean-all: clean-all-op2utility
 
-$(call DefineProject,missionScanner,,appMissionScanner/)
+$(call DefineProject,missionScanner,appMissionScanner/)
 
 $(missionScanner_outputFile): | op2utility
 
