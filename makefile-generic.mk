@@ -228,7 +228,7 @@ gmock_includeDir := /usr/src/googletest/googlemock/include/
 gtest_link_LDLIBS := -lgmock_main -lgtest -lgmock
 
 # To help running of unit tests
-gtest_mingw_RUNPREFIX := wine
+gtest_mingw_runPrefix := wine
 
 .PHONY: install-source-gtest
 
@@ -257,7 +257,7 @@ test: $(1)
 .PHONY: check check-$(1)
 # Rule to run this specific unit test
 check-$(1): $(1)
-	$(gtest_$(config)_RUNPREFIX) "$$($(1)_outputFile)"
+	$(gtest_$(config)_runPrefix) "$$($(1)_outputFile)"
 # Master rule to run all unit tests
 check: check-$(1)
 endef
