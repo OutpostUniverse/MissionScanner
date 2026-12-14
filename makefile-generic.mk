@@ -248,7 +248,7 @@ $(1)_LDFLAGS ?= $$($(3)_LDFLAGS)
 $(1)_LDLIBS ?= $$($(3)_LDLIBS) $(gtest_link_LDLIBS)
 
 # Define the Unit Test project
-$(call ProjectCommon,$(1),$(buildDir)/$(config)/$(1)/unitTest.exe,$(2),$(3))
+$(call ProjectCommon,$(1),,$(2),$(3))
 
 # Define unit test building rules
 .PHONY: test
