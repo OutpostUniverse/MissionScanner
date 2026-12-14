@@ -105,7 +105,7 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(dependencyFlags) $(CPPFLAGS) $(CXXFLAGS)
 
 
 # Set default build directory
-BUILDDIR ?= .build
+buildDir ?= .build
 
 # DefineProject(ProjectName, Output, SourceFolder, [Dependencies])
 # Uses project specific flags (or global defaults without "ProjectName_" prefix):
@@ -146,7 +146,7 @@ $(1)_CXXFLAGS ?= $(CXXFLAGS)
 $(1)_LDFLAGS ?= $(LDFLAGS)
 $(1)_LDLIBS ?= $(LDLIBS)
 
-$(1)_intermediateDir := $(BUILDDIR)/$(config)/$(1)/
+$(1)_intermediateDir := $(buildDir)/$(config)/$(1)/
 
 # Source files (directory scan)
 $(1)_sourceFiles_c := $$(shell find $$($(1)_sourceDir) -name '*.c')
@@ -246,7 +246,7 @@ $(1)_LDFLAGS ?= $$($(3)_LDFLAGS)
 $(1)_LDLIBS ?= $$($(3)_LDLIBS) $(gtest_LINK_LDLIBS)
 
 # Define the Unit Test project
-$(call ProjectCommon,$(1),$(BUILDDIR)/$(config)/$(1)/unitTest.exe,$(2),$(3))
+$(call ProjectCommon,$(1),$(buildDir)/$(config)/$(1)/unitTest.exe,$(2),$(3))
 
 # Define unit test building rules
 .PHONY: test
