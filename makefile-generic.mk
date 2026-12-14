@@ -157,16 +157,16 @@ $(1)_sourceFiles_asm := $$(shell find $$($(1)_sourceDir) -name '*.asm')
 $(1)_sourceFiles := $$($(1)_sourceFiles_c) $$($(1)_sourceFiles_cpp) $$($(1)_sourceFiles_asm)
 
 # Intermediate files (object and dependency files)
-$(1)_OBJS := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_intermediateDir)%.o,$$($(1)_sourceFiles))
-$(1)_DEPS := $$(patsubst %.o,%.dep,$$($(1)_OBJS))
+$(1)_objectFiles := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_intermediateDir)%.o,$$($(1)_sourceFiles))
+$(1)_DEPS := $$(patsubst %.o,%.dep,$$($(1)_objectFiles))
 endef
 
 
 define ProjectVariablesTargetSpecific
 # Project build outputs inherit project specific variables
 # Compiled outputs (.o)
-$$($(1)_OBJS): CPPFLAGS := $$($(1)_CPPFLAGS)
-$$($(1)_OBJS): CXXFLAGS := $$($(1)_CXXFLAGS)
+$$($(1)_objectFiles): CPPFLAGS := $$($(1)_CPPFLAGS)
+$$($(1)_objectFiles): CXXFLAGS := $$($(1)_CXXFLAGS)
 # Linked outputs (.exe, .dll)  (not used by .lib)
 $$($(1)_outputFile): LDFLAGS := $$($(1)_LDFLAGS)
 $$($(1)_outputFile): LDLIBS := $$($(1)_LDLIBS)
@@ -177,10 +177,10 @@ define ProjectTargetsReal
 # Output may be executable (.exe), shared library (.dll, .so), or static library (.lib, .a)
 # All outputs depend on project object files, and may depend on static library inputs
 # Real dependencies must be listed, as phony intermediate rules hide dependencies
-$$($(1)_outputFile): $$($(1)_OBJS) $$($(1)_inputs)
+$$($(1)_outputFile): $$($(1)_objectFiles) $$($(1)_inputs)
 
 # Object files depend on source and dependency files
-$$($(1)_OBJS): $$($(1)_intermediateDir)%.o: $$($(1)_sourceDir)% $$($(1)_intermediateDir)%.dep
+$$($(1)_objectFiles): $$($(1)_intermediateDir)%.o: $$($(1)_sourceDir)% $$($(1)_intermediateDir)%.dep
 
 # Include all generated dependency info
 # (The `wildcard` will filter out files that don't exist to avoid warnings)
@@ -196,7 +196,7 @@ define ProjectTargetsPhony
 $(1): $$($(1)_outputFile)
 
 # Intermediate target depends on all object files
-intermediate-$(1): $$($(1)_OBJS)
+intermediate-$(1): $$($(1)_objectFiles)
 
 ## Project specific clean rules ##
 clean-$(1):
