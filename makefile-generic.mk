@@ -36,6 +36,7 @@ clang_CC := clang
 mingw_CXX := i686-w64-mingw32-g++
 mingw_CC := i686-w64-mingw32-gcc
 
+mingw_exeSuffix := .exe
 mingw_runPrefix := wine
 
 
@@ -162,7 +163,7 @@ $(1)_sourceFiles := $$($(1)_sourceFiles_c) $$($(1)_sourceFiles_cpp) $$($(1)_sour
 $(1)_objectFiles := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_intermediateDir)%.o,$$($(1)_sourceFiles))
 $(1)_dependencyFiles := $$(patsubst %.o,%.dep,$$($(1)_objectFiles))
 
-$(1)_outputFile := $$(if $$($(1)_outputFile),$$($(1)_outputFile),$$($(1)_outputDir)$(1).exe)
+$(1)_outputFile := $$(if $$($(1)_outputFile),$$($(1)_outputFile),$$($(1)_outputDir)$(1)$$($(config)_exeSuffix))
 endef
 
 
