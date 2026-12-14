@@ -225,7 +225,7 @@ endef
 gtest_includeDir := /usr/src/googletest/googletest/include/
 gmock_includeDir := /usr/src/googletest/googlemock/include/
 
-gtest_LINK_LDLIBS := -lgmock_main -lgtest -lgmock
+gtest_link_LDLIBS := -lgmock_main -lgtest -lgmock
 
 # To help running of unit tests
 gtest_mingw_RUNPREFIX := wine
@@ -243,7 +243,7 @@ define ProjectUnitTest
 $(1)_CPPFLAGS ?= $$($(3)_CPPFLAGS) $$($(1)_inputSourceFolderIncludeOptions) -I$(gtest_includeDir) -I$(gmock_includeDir)
 $(1)_CXXFLAGS ?= $$($(3)_CXXFLAGS)
 $(1)_LDFLAGS ?= $$($(3)_LDFLAGS)
-$(1)_LDLIBS ?= $$($(3)_LDLIBS) $(gtest_LINK_LDLIBS)
+$(1)_LDLIBS ?= $$($(3)_LDLIBS) $(gtest_link_LDLIBS)
 
 # Define the Unit Test project
 $(call ProjectCommon,$(1),$(buildDir)/$(config)/$(1)/unitTest.exe,$(2),$(3))
