@@ -54,7 +54,6 @@ CC = $($(config)_CC)
 dependencyFlags = -MD -MP
 dependencyPostCompile = mv -f $(@:.o=.d) $(@:.o=.dep) && touch $@
 
-# Variable to create missing output folders
 createOutputDir = mkdir -p "$(@D)"
 
 # Main source language compile rules (with dependency generation where possible)
