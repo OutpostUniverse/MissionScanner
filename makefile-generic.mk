@@ -52,7 +52,7 @@ CC = $($(config)_CC)
 
 # Variables to track dependencies
 dependencyFlags = -MD -MP
-POSTCOMPILE = mv -f $(@:.o=.d) $(@:.o=.dep) && touch $@
+dependencyPostCompile = mv -f $(@:.o=.d) $(@:.o=.dep) && touch $@
 
 # Variable to create missing output folders
 MKDIR = mkdir -p "$(@D)"
@@ -84,13 +84,13 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(dependencyFlags) $(CPPFLAGS) $(CXXFLAGS)
 %.c.o:
 	@$(MKDIR)
 	$(COMPILE.c)
-	@$(POSTCOMPILE)
+	@$(dependencyPostCompile)
 
 # Rule to build intermediate files from C++
 %.cpp.o:
 	@$(MKDIR)
 	$(COMPILE.cpp)
-	@$(POSTCOMPILE)
+	@$(dependencyPostCompile)
 
 # Ensure missing dependency files don't generate a warning
 # (Missing dependency files will cause a rebuild of the associated source file)
