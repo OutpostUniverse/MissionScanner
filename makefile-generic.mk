@@ -55,7 +55,7 @@ dependencyFlags = -MD -MP
 dependencyPostCompile = mv -f $(@:.o=.d) $(@:.o=.dep) && touch $@
 
 # Variable to create missing output folders
-MKDIR = mkdir -p "$(@D)"
+createOutputDir = mkdir -p "$(@D)"
 
 # Main source language compile rules (with dependency generation where possible)
 COMPILE.c = $(CC) $(OUTPUT_OPTION) $(dependencyFlags) $(CPPFLAGS) $(CFLAGS) $(TARGET_ARCH) -c $<
@@ -69,26 +69,26 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(dependencyFlags) $(CPPFLAGS) $(CXXFLAGS)
 ## Rules to build various final target ouputs ##
 
 %.exe:
-	@$(MKDIR)
+	@$(createOutputDir)
 	$(CXX) -o "$@" $^ $(LDFLAGS) $(LDLIBS)
 
 %.dll:
-	@$(MKDIR)
+	@$(createOutputDir)
 	$(CXX) -o "$@" $^ -shared $(LDFLAGS) $(LDLIBS)
 
 %.lib:
-	@$(MKDIR)
+	@$(createOutputDir)
 	ar rcs "$@" $^
 
 # Rule to build intermediate files from C
 %.c.o:
-	@$(MKDIR)
+	@$(createOutputDir)
 	$(COMPILE.c)
 	@$(dependencyPostCompile)
 
 # Rule to build intermediate files from C++
 %.cpp.o:
-	@$(MKDIR)
+	@$(createOutputDir)
 	$(COMPILE.cpp)
 	@$(dependencyPostCompile)
 
