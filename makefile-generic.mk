@@ -7,7 +7,7 @@
 #
 #   projectName_CXXFLAGS := -g
 #
-#   $(call DefineProject,projectName,outputFile.lib,sourceFolder)
+#   $(call DefineProject,projectName,sourceFolder,outputFile.lib)
 
 
 # Default build and clean targets
@@ -36,6 +36,7 @@ clang_CC := clang
 mingw_CXX := i686-w64-mingw32-g++
 mingw_CC := i686-w64-mingw32-gcc
 
+mingw_exeSuffix := .exe
 mingw_runPrefix := wine
 
 
@@ -69,7 +70,7 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(dependencyFlags) $(CPPFLAGS) $(CXXFLAGS)
 
 ## Rules to build various final target ouputs ##
 
-%.exe:
+%:
 	@$(createOutputDir)
 	$(CXX) -o "$@" $^ $(LDFLAGS) $(LDLIBS)
 
@@ -109,7 +110,7 @@ COMPILE.cpp = $(CXX) $(OUTPUT_OPTION) $(dependencyFlags) $(CPPFLAGS) $(CXXFLAGS)
 # Set default build directory
 buildDir ?= .build
 
-# DefineProject(ProjectName, Output, SourceFolder, [Dependencies])
+# DefineProject(ProjectName, SourceFolder, [Output], [Dependencies])
 # Uses project specific flags (or global defaults without "ProjectName_" prefix):
 #   ProjectName_CPPFLAGS
 #   ProjectName_CXXFLAGS
@@ -131,8 +132,8 @@ endef
 
 define ProjectVariablesGlobal
 # Parameters
-$(1)_outputFile := $(2)
-$(1)_sourceDir := $(3)
+$(1)_sourceDir := $(2)
+$(1)_outputFile := $(3)
 $(1)_dependencies := $(4)
 
 # Source folders of dependencies for header includes
@@ -148,7 +149,8 @@ $(1)_CXXFLAGS ?= $(CXXFLAGS)
 $(1)_LDFLAGS ?= $(LDFLAGS)
 $(1)_LDLIBS ?= $(LDLIBS)
 
-$(1)_intermediateDir := $(buildDir)/$(config)/$(1)/
+$(1)_outputDir := $(buildDir)/$(config)/$(1)/
+$(1)_intermediateDir := $$($(1)_outputDir)intermediate/
 
 # Source files (directory scan)
 $(1)_sourceFiles_c := $$(shell find $$($(1)_sourceDir) -name '*.c')
@@ -160,6 +162,8 @@ $(1)_sourceFiles := $$($(1)_sourceFiles_c) $$($(1)_sourceFiles_cpp) $$($(1)_sour
 # Intermediate files (object and dependency files)
 $(1)_objectFiles := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_intermediateDir)%.o,$$($(1)_sourceFiles))
 $(1)_dependencyFiles := $$(patsubst %.o,%.dep,$$($(1)_objectFiles))
+
+$(1)_outputFile := $$(if $$($(1)_outputFile),$$($(1)_outputFile),$$($(1)_outputDir)$(1)$$($(config)_exeSuffix))
 endef
 
 
@@ -245,7 +249,7 @@ $(1)_LDFLAGS ?= $$($(3)_LDFLAGS)
 $(1)_LDLIBS ?= $$($(3)_LDLIBS) $(gtest_link_LDLIBS)
 
 # Define the Unit Test project
-$(call ProjectCommon,$(1),$(buildDir)/$(config)/$(1)/unitTest.exe,$(2),$(3))
+$(call ProjectCommon,$(1),$(2),,$(3))
 
 # Define unit test building rules
 .PHONY: test
