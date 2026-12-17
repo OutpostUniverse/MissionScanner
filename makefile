@@ -6,7 +6,7 @@ include makefile-generic.mk
 
 
 # Set default compiler toolchain (can still override from command line)
-config := clang
+toolchain := clang
 
 
 CPPFLAGS := -IOP2Utility/OP2Utility/include/
