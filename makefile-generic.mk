@@ -19,9 +19,9 @@ default: all
 #### Compiler configurations ####
 # Allow for easily setting a compiler toolchain (gcc, clang, mingw)
 # Example (from main Makefile):
-#   config := mingw
+#   toolchain := mingw
 # Example (from command line, overrides main file):
-#   make config=mingw
+#   make toolchain=mingw
 
 # Inherit from environment
 default_CXX := $(CXX)
@@ -40,12 +40,12 @@ mingw_exeSuffix := .exe
 mingw_runPrefix := wine
 
 
-# Set default config name
-config ?= default
+# Set default toolchain name
+toolchain ?= default
 
-# Set global variables based on selected config name
-CXX = $($(config)_CXX)
-CC = $($(config)_CC)
+# Set global variables based on selected toolchain name
+CXX = $($(toolchain)_CXX)
+CC = $($(toolchain)_CC)
 
 
 #### General compile rules ####
@@ -149,7 +149,7 @@ $(1)_CXXFLAGS ?= $(CXXFLAGS)
 $(1)_LDFLAGS ?= $(LDFLAGS)
 $(1)_LDLIBS ?= $(LDLIBS)
 
-$(1)_outputDir := $(buildDir)/$(config)/$(1)/
+$(1)_outputDir := $(buildDir)/$(toolchain)/$(1)/
 $(1)_intermediateDir := $$($(1)_outputDir)intermediate/
 
 # Source files (directory scan)
@@ -163,7 +163,7 @@ $(1)_sourceFiles := $$($(1)_sourceFiles_c) $$($(1)_sourceFiles_cpp) $$($(1)_sour
 $(1)_objectFiles := $$(patsubst $$($(1)_sourceDir)%,$$($(1)_intermediateDir)%.o,$$($(1)_sourceFiles))
 $(1)_dependencyFiles := $$(patsubst %.o,%.dep,$$($(1)_objectFiles))
 
-$(1)_outputFile := $$(if $$($(1)_outputFile),$$($(1)_outputFile),$$($(1)_outputDir)$(1)$$($(config)_exeSuffix))
+$(1)_outputFile := $$(if $$($(1)_outputFile),$$($(1)_outputFile),$$($(1)_outputDir)$(1)$$($(toolchain)_exeSuffix))
 endef
 
 
@@ -260,7 +260,7 @@ test: $(1)
 .PHONY: check check-$(1)
 # Rule to run this specific unit test
 check-$(1): $(1)
-	$($(config)_runPrefix) "$$($(1)_outputFile)"
+	$($(toolchain)_runPrefix) "$$($(1)_outputFile)"
 # Master rule to run all unit tests
 check: check-$(1)
 endef
